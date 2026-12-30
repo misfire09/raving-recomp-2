@@ -9,3 +9,7 @@ THIS IS A VERY EARLY ACCESS RELEASE SO THE GAME MAY NOT RUN PERFECTLY YET.
 # How to Install
 
 Simply download the setup.exe file, guide it to your game files and the game will instantly start compiling ( ~ 10 - 20 mins, one time).
+
+# AI Disclosure
+
+THIS PROJECT WAS CREATED USING CLAUDE OPUS 5.5 AND CODEX RUNNING 6.2 SOL
