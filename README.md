@@ -10,6 +10,10 @@ THIS IS A VERY EARLY ACCESS RELEASE SO THE GAME MAY NOT RUN PERFECTLY YET.
 
 Simply download the setup.exe file, guide it to your game files and the game will instantly start compiling ( ~ 10 - 20 mins, one time).
 
+# How to Update
+
+Download the newest launcher, and it will automatically detect your game, update and recompile it.
+
 # AI Disclosure
 
 THIS PROJECT WAS CREATED USING CLAUDE OPUS 5.5 AND CODEX RUNNING 6.2 SOL
