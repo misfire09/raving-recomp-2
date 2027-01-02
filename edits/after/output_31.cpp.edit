@@ -1,0 +1,22 @@
+a0 3
+#include "runtime/motion_actions.h"
+#include "runtime/widescreen.h"
+#include "runtime/lockstep.h"
+a14 1
+#include "runtime/native_math.h"
+a791 1
+    if (ctx.pc == 0x801DF7A4 && nwii::runtime::lockstep::on()) ctx.gpr[3] = nwii::runtime::lockstep::choose_world(ctx.gpr[3]);
+a26835 1
+    if (ctx.pc == 0x801E3E30) nwii::runtime::song_timing(ctx);
+a35628 1
+    if (ctx.pc == 0x801E5A84 && nwii::runtime::native_skip_wrong_object_call(ctx)) return;
+a47985 1
+    if (ctx.pc == 0x801E8528 && nwii::runtime::widescreen::on_cull_planes(ctx, func_801E8528)) return;
+a50711 1
+    if (ctx.pc == 0x801E8F50) nwii::runtime::widescreen::on_fade_corner(ctx);
+a51071 1
+    if (ctx.pc == 0x801E90AC) nwii::runtime::widescreen::on_text_corner(ctx);
+a60623 1
+    if (ctx.pc == 0x801EB29C && nwii::runtime::native_compute_normals(ctx)) return;
+a62267 1
+    if (ctx.pc == 0x801EB9C8 && nwii::runtime::native_serial_skin(ctx)) return;

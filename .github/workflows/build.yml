@@ -1,0 +1,51 @@
+# Builds the portable zip from the code in this repository. It never makes a release: the zip is an artifact of the run.
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Nothing of the game or private is in the source
+        run: python check.py
+      - name: Get the compiler and the libraries
+        run: |
+          mkdir ../parts && cd ../parts
+          curl -fsSL --retry 3 -o tc.zip https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip
+          echo "3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797 *tc.zip" | sha256sum -c
+          7z x -y -bso0 -bsp0 tc.zip
+          mv llvm-mingw-20261215-ucrt-x86_64 tc
+          get() {
+            git init -q "$1"
+            git -C "$1" -c core.autocrlf=false fetch -q --depth 1 "https://github.com/$2" "$3"
+            git -C "$1" -c core.autocrlf=false checkout -q "$3"
+          }
+          get sdl2-src libsdl-org/SDL 15ead9a40d09a1eb9972215cceac2bf29c9b77f6            # release-2.28.5
+          get glad-src Dav1dde/glad 1ecd45775d96f35170458e6b148eb0708967e402              # v0.1.36
+          get tomlplusplus-src marzer/tomlplusplus 30172438cee64926dc41fdd9c11fb3ba5b2ba9de  # v3.4.0
+          python -m pip install -q cmake==3.31.6 ninja==1.13.0
+      - name: Build the zip (this also checks it)
+        run: |
+          python build.py --toolchain ../parts/tc --deps ../parts
+          python check.py build/RavingRecomp-v*.zip
+          # Two builds of the same version have to agree on these, or their players can't play online together.
+          cd build/release/build-files
+          echo "::notice title=Build files::$(cat build-id.txt)"
+          echo "::notice title=Parts::$(sha256sum runtime/lib/* runtime/*.o tools/* | sed -E 's/^(.{12})\S* \*?/\1 /' | tr '\n' ';')"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: RavingRecomp-Windows-x64
+          path: build/RavingRecomp-v*.zip
+          if-no-files-found: error

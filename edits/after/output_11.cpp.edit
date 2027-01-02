@@ -1,0 +1,10 @@
+a14 1
+#include "runtime/native_math.h"
+a2469 1
+    if (ctx.pc == 0x800917E4 && nwii::runtime::native_make_ogl_matrix(ctx)) return;
+a18651 1
+    if (ctx.pc == 0x80094FB4 && nwii::runtime::native_mul_matrix_simple(ctx)) return;
+a62267 1
+    if (ctx.pc == 0x8009D470 && nwii::runtime::native_refuse_copy(ctx)) return;
+a62785 1
+    if (ctx.pc == 0x8009D5E0 && nwii::runtime::native_copy_longs(ctx)) return;

@@ -1,0 +1,145 @@
+a2 1
+#include "runtime/intro_skip.h"
+a19544 1
+    scheduler_lock_trace(ctx, true);
+a19636 1
+    scheduler_lock_trace(ctx, false);
+a20620 1
+    if (ctx.pc == 0x800B7BE0) frame_sync_trace(ctx, 11, "select entered");
+a20808 1
+    frame_sync_trace(ctx, 12, "select scheduler locked");
+a21048 1
+    frame_sync_trace(ctx, 13, "select context saved");
+a21127 1
+    frame_sync_trace(ctx, 14, "select idle interrupt enable");
+a21143 46
+    { static uint64_t n=0;
+      if (++n <= 6 || n % 10000000 == 0) {
+        if (n==1) {
+          auto dump=[&](uint32_t a, const char* label, int words) {
+            std::cout << "[Mem " << label << "] 0x" << std::hex << a << ":";
+            for(int j=0;j<words;++j) std::cout << " " << ctx.mmu.read32(a+4*j);
+            std::cout << std::dec << std::endl;
+          };
+          dump(0x80369160,"ipcqueue",24);
+          dump(ctx.gpr[13]-31696,"ipcstate",6);
+          dump(0x93e00000,"waitqueue",16);
+          dump(0xCD000000,"ipcctrl",4);
+          dump(0x800000D0,"lowmem",8);
+
+          uint32_t th=ctx.mmu.read32(0x800000DC);
+          for(int k=0; th && k<12; ++k) {
+            std::cout << "[ThreadDump] th=0x" << std::hex << th
+              << " state=0x" << ctx.mmu.read16(th+0x2c8)
+              << " prio=0x" << ctx.mmu.read32(th+0x2d0)
+              << " waitq=0x" << ctx.mmu.read32(th+0x2dc)
+              << " srr0=0x" << ctx.mmu.read32(th+0x198)
+              << " lr=0x" << ctx.mmu.read32(th+0x84) << std::dec << std::endl;
+            uint32_t next=ctx.mmu.read32(th+0x2fc);
+            if(next==th) break;
+            th=next;
+          }
+          uint32_t sp=ctx.gpr[1];
+          for(int k=0; k<12 && sp>=0x80000000 && sp<0x81800000; ++k) {
+            uint32_t next=ctx.mmu.read32(sp);
+            std::cout << "[GuestStack] sp=0x" << std::hex << sp << " lr=0x"
+              << ctx.mmu.read32(sp+4) << std::dec << std::endl;
+            if(next<=sp) break;
+            sp=next;
+          }
+        }
+
+        auto base=ctx.gpr[13];
+        std::cout << "[RunQueue] n=" << n << " mask=0x" << std::hex
+          << ctx.mmu.read32(base-26512) << " lock=0x" << ctx.mmu.read32(base-26520)
+          << " cur=0x" << ctx.mmu.read32(0x800000E4)
+          << " ctx=0x" << ctx.mmu.read32(0x800000D4)
+          << " head=0x" << ctx.mmu.read32(0x800000DC)
+          << " msr=0x" << ctx.msr << " lr=0x" << ctx.lr << std::dec << std::endl;
+      }
+    }
+
+a21342 1
+    frame_sync_trace(ctx, 15, "select loading context");
+a21528 1
+
+a21570 1
+    frame_sync_trace(ctx, 12, "select scheduler locked");
+a21810 1
+    frame_sync_trace(ctx, 13, "select context saved");
+a21889 1
+    frame_sync_trace(ctx, 14, "select idle interrupt enable");
+a21895 1
+
+a21905 1
+
+a21928 1
+
+a22104 1
+    frame_sync_trace(ctx, 15, "select loading context");
+a22156 1
+
+a25987 1
+    if (ctx.pc == 0x800B88F0) frame_sync_trace(ctx, 10, "sleep entered");
+a26281 1
+    frame_sync_trace(ctx, 16, "sleep restoring interrupts");
+a63212 1
+    frame_sync_trace(ctx, 4, "VI count incremented");
+a64366 1
+    frame_sync_trace(ctx, 5, "VI waking queue");
+a64372 1
+    frame_sync_trace(ctx, 6, "VI wake returned");
+a66040 1
+    frame_sync_trace(ctx, 5, "VI waking queue");
+a66046 1
+    frame_sync_trace(ctx, 6, "VI wake returned");
+a67714 1
+    frame_sync_trace(ctx, 5, "VI waking queue");
+a67720 1
+    frame_sync_trace(ctx, 6, "VI wake returned");
+a69383 1
+    frame_sync_trace(ctx, 5, "VI waking queue");
+a69389 1
+    frame_sync_trace(ctx, 6, "VI wake returned");
+a74053 2
+// Translate the original VIWaitForRetrace routine. The guest sleeps on the
+// VI queue until the retrace count changes, allowing its callbacks to run.
+d74055 1
+a74055 37
+    if (ctx.pc == 0x800BEAF8) frame_sync_trace(ctx, 0, "wait entered");
+    if (ctx.pc != 0x800BEAF8) {
+      switch (ctx.pc) {
+        case 0x800BEB10: goto loc_800BEB10;
+        case 0x800BEB18: goto loc_800BEB18;
+        case 0x800BEB20: goto loc_800BEB20;
+        case 0x800BEB34: goto loc_800BEB34;
+        default: nwii::runtime::interpret_step(ctx); return;
+      }
+    }
+@800BEAF8
+@800BEAFC
+@800BEB00
+@800BEB04
+@800BEB08
+@800BEB0C
+loc_800BEB10:
+@800BEB10
+@800BEB14
+loc_800BEB18:
+    frame_sync_trace(ctx, 1, "before sleep");
+@800BEB18
+@800BEB1C
+loc_800BEB20:
+    frame_sync_trace(ctx, 2, "sleep returned");
+@800BEB20
+@800BEB24
+    if (ctx.cr[0].eq) goto loc_800BEB18;
+@800BEB2C
+@800BEB30
+loc_800BEB34:
+    frame_sync_trace(ctx, 3, "wait restoring");
+@800BEB34
+@800BEB38
+@800BEB3C
+@800BEB40
+@800BEB44

@@ -1,0 +1,22 @@
+a1 1
+#include "runtime/native_math.h"
+a13 1
+#include "runtime/motion_actions.h"
+a63600 1
+    if (ctx.pc == 0x8008A65C && nwii::runtime::motion_query(ctx, 2)) return;
+a63819 1
+    if (ctx.pc == 0x8008A73C && nwii::runtime::motion_query(ctx, 3)) return;
+a64065 1
+    if (ctx.pc == 0x8008A770 && nwii::runtime::motion_query(ctx, 4)) return;
+a64139 1
+    if (ctx.pc == 0x8008A7B0 && nwii::runtime::motion_query(ctx, 0)) return;
+a64272 1
+    if (ctx.pc == 0x8008A820 && nwii::runtime::motion_query(ctx, 1)) return;
+a64413 1
+    if (ctx.pc == 0x8008A8AC && nwii::runtime::motion_query(ctx, 5)) return;
+a64727 1
+    if (ctx.pc == 0x8008A9C0 && nwii::runtime::motion_query(ctx, 6)) return;
+a65341 1
+    if (ctx.pc == 0x8008AB34 && nwii::runtime::motion_query(ctx, 7)) return;
+a85147 1
+    if (ctx.pc == 0x8008F194 && nwii::runtime::native_orthonormalize(ctx)) return;

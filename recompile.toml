@@ -1,0 +1,17 @@
+project_name = "Rabbids2"
+input_game_dir = "../DATA"
+output_dir = "generated"
+runtime_source_dir = "runtime"
+split_output = true
+instructions_per_file = 20000
+symbols_csv = "symbols.csv"
+extra_functions = ["80008964", "8000A944", "8000AD58", "8000B16C", "8000B2A0", "8000B2A8", "8000B2B0", "8002C5A0", "800875E0", "8008AD74", "800B083C", "800B08AC", "800BEAF8", "800C6194", "800C8A6C", "800C8C8C", "800C9160", "800C9208", "800C9340", "800C9718", "800C9768", "800C97C0", "800C99AC", "800E2B9C", "80100F18", "801019D8", "80101A44", "801314DC", "80131780", "8015DCD0", "8019DAB0", "801AA19C", "801AA530", "80283E78", "80283F18", "802AE968", "802CCBC4", "802CD274"]
+
+[hle_hooks]
+800B0EA8 = "CacheRange"
+800B0ED4 = "CacheRange"
+800B0F04 = "CacheRange"
+800B0F34 = "CacheRange"
+800E8900 = "WPADProbe"
+800E89F4 = "WPADSetConnectCallback"
+800F4B2C = "KPADRead"

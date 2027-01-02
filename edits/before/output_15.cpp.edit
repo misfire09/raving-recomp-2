@@ -1,0 +1,34 @@
+a5043 1
+namespace nwii::runtime { void GX_TraceArrayBinding(uint32_t, uint32_t, uint32_t, uint32_t); }
+a5068 1
+    nwii::runtime::GX_TraceArrayBinding(ctx.gpr[3], ctx.gpr[4], ctx.gpr[5], ctx.lr);
+a15674 3
+    ctx.cr[0].lt = ((int32_t)ctx.gpr[8] < 0);
+    ctx.cr[0].gt = ((int32_t)ctx.gpr[8] > 0);
+    ctx.cr[0].eq = (ctx.gpr[8] == 0);
+a16135 11
+    {
+        static const bool enabled = std::getenv("NWII_GXBEGIN_TRACE") != nullptr;
+        if (enabled) {
+            static unsigned samples = 0, outliers = 0;
+            uint32_t count = ctx.gpr[0] & 0xffffu;
+            if (samples++ < 12 || (count > 4096 && outliers++ < 16))
+                std::cout << "[GX header] padding op=0x" << std::hex << (0x98u)
+                          << " count=" << std::dec << count << " caller=0x" << std::hex
+                          << ctx.mmu.read32(ctx.gpr[1] + 36) << std::dec << std::endl;
+        }
+    }
+a16341 11
+    {
+        static const bool enabled = std::getenv("NWII_GXBEGIN_TRACE") != nullptr;
+        if (enabled) {
+            static unsigned samples = 0, outliers = 0;
+            uint32_t count = ctx.gpr[30] & 0xffffu;
+            if (samples++ < 12 || (count > 4096 && outliers++ < 16))
+                std::cout << "[GX header] begin op=0x" << std::hex << (ctx.gpr[0] & 0xffu)
+                          << " count=" << std::dec << count << " caller=0x" << std::hex
+                          << ctx.mmu.read32(ctx.gpr[1] + 36) << std::dec << std::endl;
+        }
+    }
+a37732 1
+    nwii::runtime::GX_DL_Snapshot(ctx.gpr[29], ctx.gpr[30]);

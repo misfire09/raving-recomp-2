@@ -1,0 +1,4 @@
+a0 1
+#include "runtime/motion_actions.h"
+a39583 1
+    if (ctx.pc == 0x801F57AC && nwii::runtime::flute_element(ctx)) return;

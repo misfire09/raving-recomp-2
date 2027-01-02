@@ -1,0 +1,9 @@
+a14 2
+#include "runtime/control_text.h"
+#include "runtime/name_typing.h"
+a58916 1
+    if (ctx.pc == 0x8021AFDC) nwii::runtime::control_text::on_length(ctx);
+a59214 1
+    if (ctx.pc == 0x8021B0DC) nwii::runtime::control_text::on_build(ctx);
+a85057 1
+    if (ctx.pc == 0x8021E41C && nwii::runtime::name_typing::on_hover(ctx)) return;

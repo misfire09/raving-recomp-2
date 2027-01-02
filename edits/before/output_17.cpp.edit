@@ -1,0 +1,4 @@
+a13 3
+extern "C" void WPADProbe(CPUContext&);
+extern "C" void WPADSetConnectCallback(CPUContext&);
+extern "C" void KPADRead(CPUContext&);

@@ -1,0 +1,4 @@
+a13 1
+#include "runtime/native_math.h"
+a21184 1
+    if (ctx.pc == 0x800A7908 && nwii::runtime::native_sqrt(ctx)) return;

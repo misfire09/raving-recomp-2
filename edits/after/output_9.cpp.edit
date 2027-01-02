@@ -1,0 +1,8 @@
+a14 1
+#include "runtime/movie_probe.h"
+a60649 1
+    nwii::runtime::movie_probe(ctx, 3);
+a60842 1
+    nwii::runtime::movie_probe(ctx, 3);
+a66322 1
+    nwii::runtime::movie_probe(ctx, 2);

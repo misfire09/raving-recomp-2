@@ -1,0 +1,246 @@
+a0 2
+#include "runtime/native_math.h"
+#include "runtime/lockstep.h"
+a11 41
+// functions from output_46.cpp
+extern "C" {
+void func_80008964(CPUContext& ctx);
+void func_8000A944(CPUContext& ctx);
+void func_8000AD58(CPUContext& ctx);
+void func_8000B16C(CPUContext& ctx);
+void func_8000B2A0(CPUContext& ctx);
+void func_8000B2A8(CPUContext& ctx);
+void func_8000B2B0(CPUContext& ctx);
+void func_8002C5A0(CPUContext& ctx);
+void func_800875E0(CPUContext& ctx);
+void func_8008AD74(CPUContext& ctx);
+void func_800B083C(CPUContext& ctx);
+void func_800B08AC(CPUContext& ctx);
+void func_800BEAF8(CPUContext& ctx);
+void func_800C6194(CPUContext& ctx);
+void func_800C8A6C(CPUContext& ctx);
+void func_800C8C8C(CPUContext& ctx);
+void func_800C9160(CPUContext& ctx);
+void func_800C9208(CPUContext& ctx);
+void func_800C9340(CPUContext& ctx);
+void func_800C9718(CPUContext& ctx);
+void func_800C9768(CPUContext& ctx);
+void func_800C97C0(CPUContext& ctx);
+void func_800C99AC(CPUContext& ctx);
+void func_800E2B9C(CPUContext& ctx);
+void func_80100F18(CPUContext& ctx);
+void func_801019D8(CPUContext& ctx);
+void func_80101A44(CPUContext& ctx);
+void func_801314DC(CPUContext& ctx);
+void func_80131780(CPUContext& ctx);
+void func_8015DCD0(CPUContext& ctx);
+void func_8019DAB0(CPUContext& ctx);
+void func_801AA19C(CPUContext& ctx);
+void func_801AA530(CPUContext& ctx);
+void func_80283E78(CPUContext& ctx);
+void func_80283F18(CPUContext& ctx);
+void func_802AE968(CPUContext& ctx);
+void func_802CCBC4(CPUContext& ctx);
+void func_802CD274(CPUContext& ctx);
+}
+a60 1
+    {0x80008964, 0x80008D40, func_80008964},
+a76 6
+    {0x8000A944, 0x8000AD58, func_8000A944},
+    {0x8000AD58, 0x8000B16C, func_8000AD58},
+    {0x8000B16C, 0x8000B2A0, func_8000B16C},
+    {0x8000B2A0, 0x8000B2A8, func_8000B2A0},
+    {0x8000B2A8, 0x8000B2B0, func_8000B2A8},
+    {0x8000B2B0, 0x8000B510, func_8000B2B0},
+a394 1
+    {0x8002C5A0, 0x8002C65C, func_8002C5A0},
+a1306 1
+    {0x800875E0, 0x8008795C, func_800875E0},
+a1414 1
+    {0x8008AD74, 0x8008ADA4, func_8008AD74},
+a2149 2
+    {0x800B083C, 0x800B08AC, func_800B083C},
+    {0x800B08AC, 0x800B0918, func_800B08AC},
+a2427 1
+    {0x800BEAF8, 0x800BEB4C, func_800BEAF8},
+a2617 1
+    {0x800C6194, 0x800C61BC, func_800C6194},
+a2715 1
+    {0x800C8A6C, 0x800C8AA4, func_800C8A6C},
+a2717 1
+    {0x800C8C8C, 0x800C8CB0, func_800C8C8C},
+a2720 1
+    {0x800C9160, 0x800C91B0, func_800C9160},
+a2722 1
+    {0x800C9208, 0x800C923C, func_800C9208},
+a2725 1
+    {0x800C9340, 0x800C9370, func_800C9340},
+a2734 3
+    {0x800C9718, 0x800C9768, func_800C9718},
+    {0x800C9768, 0x800C97C0, func_800C9768},
+    {0x800C97C0, 0x800C97E0, func_800C97C0},
+a2739 1
+    {0x800C99AC, 0x800C9A14, func_800C99AC},
+a3266 1
+    {0x800E2B9C, 0x800E2CBC, func_800E2B9C},
+a3684 1
+    {0x80100F18, 0x80100F60, func_80100F18},
+a3702 2
+    {0x801019D8, 0x80101A44, func_801019D8},
+    {0x80101A44, 0x80101AB0, func_80101A44},
+a4681 2
+    {0x801314DC, 0x80131780, func_801314DC},
+    {0x80131780, 0x80131A0C, func_80131780},
+a5273 1
+    {0x8015DCD0, 0x8015DDDC, func_8015DCD0},
+a6265 1
+    {0x8019DAB0, 0x8019DAC4, func_8019DAB0},
+a6552 1
+    {0x801AA19C, 0x801AA52C, func_801AA19C},
+a6553 1
+    {0x801AA530, 0x801AA7E0, func_801AA530},
+a10806 2
+    {0x80283E78, 0x80283F18, func_80283E78},
+    {0x80283F18, 0x80283FB0, func_80283F18},
+a11321 1
+    {0x802AE968, 0x802AE970, func_802AE968},
+a11767 1
+    {0x802CCBC4, 0x802CCDF8, func_802CCBC4},
+a11775 1
+    {0x802CD274, 0x802CD28C, func_802CD274},
+d11789 1
+d11809 91
+a11899 3
+
+struct DispatchEntry { uint32_t pc; void (*func)(CPUContext&); };
+static const DispatchEntry g_dispatch_entries[] = {
+a75384 129
+};
+constexpr uint32_t kDispatchBase = 0x80004000u, kDispatchCount = (0x802CF000u - kDispatchBase) / 4;
+static void (**dispatch_table())(CPUContext&) {
+    static std::vector<void (*)(CPUContext&)> table = [] {
+        std::vector<void (*)(CPUContext&)> t(kDispatchCount, nullptr);
+        for (const auto& e : g_dispatch_entries) {
+            const uint32_t i = (e.pc - kDispatchBase) / 4;
+            if (i < kDispatchCount && !t[i]) t[i] = e.func;
+        }
+        return t;
+    }();
+    return table.data();
+}
+
+// Going back to run_game for every call through a pointer took longer than most of
+// the script functions reached that way.
+bool nwii::runtime::call_through_ctr(CPUContext& ctx, uint32_t back) {
+    // run_game replaces a few functions, so leave those to it.
+    static auto** const direct = [] {
+        static std::vector<void (*)(CPUContext&)> t(dispatch_table(), dispatch_table() + kDispatchCount);
+        for (uint32_t pc : {0x800B06BCu, 0x800B07B4u, 0x800B083Cu, 0x800B08ACu, 0x800BEAF8u, 0x800BEB10u, 0x800BEB18u, 0x800BEB20u, 0x800BEB34u, 0x800C6194u, 0x800C8A6Cu, 0x800C8C8Cu, 0x800C9160u, 0x800C9208u, 0x800C9340u, 0x800C9718u, 0x800C9768u, 0x800C97C0u, 0x800C99ACu, 0x800E2B9Cu}) t[(pc - kDispatchBase) / 4] = nullptr;
+        return t.data();
+    }();
+    ctx.pc = ctx.ctr;
+    const uint32_t slot = (ctx.pc - kDispatchBase) / 4;
+    if (slot >= kDispatchCount || (ctx.pc & 3) || !direct[slot]) return false;
+    direct[slot](ctx);
+    return ctx.pc == back;
+}
+
+// --- Entry Point Wrapper ---
+extern "C" void run_game(nwii::runtime::CPUContext& ctx) {
+    static uint32_t pc_history[10] = {0};
+    static int pc_history_idx = 0;
+    if (ctx.pc == 0) ctx.pc = 0x80006124;
+    auto** const direct = dispatch_table();
+    while (ctx.is_running) {
+      pc_history[pc_history_idx] = ctx.pc;
+      pc_history_idx = (pc_history_idx + 1) % 10;
+      if (ctx.pc == 0) {
+          static bool warned_zero = false;
+          if (!warned_zero) {
+              warned_zero = true;
+              std::cout << "[run_game] PC=0 (branch to NULL), last PCs:";
+              for (int i = 0; i < 10; ++i)
+                  std::cout << " 0x" << std::hex << pc_history[(pc_history_idx + 9 - i) % 10];
+              std::cout << " lr=0x" << ctx.lr << std::dec << std::endl;
+          }
+          if ((ctx.msr & 0x8000) == 0) ctx.msr |= 0x8000; // Force EE=1 in idle
+          process_pending_callbacks(ctx);
+          if (ctx.pc == 0 && !nwii::runtime::lockstep::on()) {
+              std::this_thread::sleep_for(std::chrono::milliseconds(1));
+          }
+          continue;
+      }
+      if (_setjmp(ctx.exception_jmp_buf) == 0) {
+        process_pending_callbacks(ctx);
+        if (ctx.pc == 0xFFFFFFFC) {
+            if (!ctx.backup_stack.empty()) {
+                auto& bk = ctx.backup_stack.top();
+                ctx.gpr = bk.gpr; ctx.fpr = bk.fpr; ctx.ps1 = bk.ps1;
+                ctx.cr = bk.cr; ctx.lr = bk.lr; ctx.ctr = bk.ctr;
+                ctx.xer = bk.xer; ctx.pc = bk.pc;
+                ctx.srr0 = bk.srr0; ctx.srr1 = bk.srr1;
+                ctx.msr = bk.msr; ctx.fpscr = bk.fpscr;
+                ctx.gqr = bk.gqr; ctx.sprg = bk.sprg;
+                ctx.backup_stack.pop();
+            }
+            ctx.callback_depth--;
+            if (ctx.callback_depth <= 0) {
+                ctx.in_callback = false;
+                ctx.callback_depth = 0;
+            }
+            continue;
+        }
+        if ((ctx.pc & 0xF0000000) == 0xC0000000) ctx.pc = (ctx.pc & 0x0FFFFFFF) | 0x80000000;
+        else if ((ctx.pc & 0xF0000000) == 0xD0000000) ctx.pc = (ctx.pc & 0x0FFFFFFF) | 0x90000000;
+        else if (ctx.pc < 0x80000000) ctx.pc |= 0x80000000;
+        uint32_t target = ctx.pc;
+        static const bool trace_dispatch = std::getenv("NWII_DISPATCH_TRACE") != nullptr;
+        if ((++ctx.inst_count % 100000) == 0 && trace_dispatch) std::cout << "Dispatcher PC: 0x" << std::hex << target << std::endl;
+        switch (target) {
+            case 0x800B06BC: OSAllocFromHeap_800B06BC(ctx); ctx.pc = ctx.lr; break;
+            case 0x800B07B4: OSFreeToHeap_800B07B4(ctx); ctx.pc = ctx.lr; break;
+            case 0x800B083C: OSInitAlloc_800B083C(ctx); ctx.pc = ctx.lr; break;
+            case 0x800B08AC: OSCreateHeap_800B08AC(ctx); ctx.pc = ctx.lr; break;
+            case 0x800BEAF8:
+            case 0x800BEB10:
+            case 0x800BEB18:
+            case 0x800BEB20:
+            case 0x800BEB34:
+                VIWaitForRetrace_800BEAF8(ctx); break;
+            case 0x800C6194: GXSetCullMode_800C6194(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C8A6C: GXSetAlphaCompare_800C8A6C(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C8C8C: GXSetNumTevStages_800C8C8C(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C9160: GXSetBlendMode_800C9160(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C9208: GXSetZMode_800C9208(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C9340: GXSetDstAlpha_800C9340(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C9718: GXLoadPosMtxImm_800C9718(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C9768: GXLoadNrmMtxImm_800C9768(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C97C0: GXSetCurrentMtx_800C97C0(ctx); ctx.pc = ctx.lr; break;
+            case 0x800C99AC: GXSetScissor_800C99AC(ctx); ctx.pc = ctx.lr; break;
+            case 0x800E2B9C: IOS_Open(ctx); ctx.pc = ctx.lr; break;
+            default: {
+                const uint32_t slot = (target - kDispatchBase) / 4;
+                if (slot < kDispatchCount && !(target & 3) && direct[slot]) { direct[slot](ctx); break; }
+                const auto* bound = find_func_bound(target);
+                bool found = bound != nullptr;
+                if (bound) {
+                    ctx.pc = target;
+                    bound->func(ctx);
+                }
+                if (!found) {
+                    // Not in any recompiled function: this is
+                    // runtime-generated code (copied to low mem,
+                    // trampolines). Interpret it from memory.
+                    nwii::runtime::interpret_step(ctx);
+                }
+            }
+        }
+      } else {
+          continue;
+      }
+    }
+    std::cout << "[DEBUG] PC History before 0x0:\n";
+    for (int i=0; i<10; ++i) {
+        std::cout << "  0x" << std::hex << pc_history[(pc_history_idx + i) % 10] << "\n";
+    }
+}

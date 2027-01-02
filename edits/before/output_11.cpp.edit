@@ -1,0 +1,51 @@
+a2 1
+#include "runtime/intro_skip.h"
+a5101 1
+
+a5489 1
+
+a7482 1
+
+a10797 1
+
+a16146 1
+
+a16158 1
+
+a18576 1
+
+a18588 1
+
+a24508 1
+
+a24520 1
+
+a25569 1
+
+a25581 1
+
+a43811 1
+
+a43823 1
+
+a59440 1
+    nwii::runtime::intro_trace(ctx, 61, "heap block coalesce helper");
+a62387 1
+    nwii::runtime::intro_trace(ctx, 60, "small block release");
+a63250 1
+    nwii::runtime::intro_trace(ctx, 53, "heap free entered");
+a63322 1
+    nwii::runtime::intro_trace(ctx, 54, "heap free initialized");
+a63403 1
+    nwii::runtime::intro_trace(ctx, 55, "heap block release");
+a63419 1
+    nwii::runtime::intro_trace(ctx, 56, "heap block coalescing");
+a63425 1
+    nwii::runtime::intro_trace(ctx, 57, "heap coalescing returned");
+a63561 1
+    nwii::runtime::intro_trace(ctx, 58, "heap free releasing storage");
+a63567 1
+    nwii::runtime::intro_trace(ctx, 59, "heap free returning");
+d98129 1
+a98129 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[30] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set

@@ -1,0 +1,205 @@
+a9 1
+#include <cstring>
+a687 40
+    // Rabbids 2 native memory-copy fast path. Keep the generated body for
+    // resumed guest execution and unusual memory addresses.
+    if (ctx.pc == 0x80005FB4 && !g_watch_addr) {
+        const uint32_t destination = ctx.gpr[3];
+        const uint32_t source_address = ctx.gpr[4];
+        const uint32_t size = ctx.gpr[5];
+        const auto ram_span = [&](uint32_t address) -> uint8_t* {
+            const uint32_t physical = address & 0x3FFFFFFFu;
+            if (physical < ctx.mmu.mem1.size() - 8 &&
+                size <= ctx.mmu.mem1.size() - 8 - physical)
+                return ctx.mmu.mem1.data() + physical;
+            if (physical >= 0x10000000u &&
+                physical < 0x10000000u + ctx.mmu.mem2.size() - 8 &&
+                size <= 0x10000000u + ctx.mmu.mem2.size() - 8 - physical)
+                return ctx.mmu.mem2.data() + (physical - 0x10000000u);
+            return nullptr;
+        };
+        uint8_t* dst = ram_span(destination);
+        uint8_t* src = ram_span(source_address);
+        if (dst && src) {
+            const bool backward = source_address < destination;
+            const uint8_t last_byte = size ? src[backward ? 0 : size - 1] : 0;
+            std::memmove(dst, src, size);
+            ctx.gpr[4] = size ? (backward ? source_address : source_address + size - 1)
+                              : source_address - 1;
+            ctx.gpr[6] = size ? (backward ? destination : destination + size - 1)
+                              : destination - 1;
+            ctx.gpr[5] = 0;
+            if (size) ctx.gpr[0] = last_byte;
+            ctx.xer &= ~(1u << 29);
+            ctx.cr[0].lt = false;
+            ctx.cr[0].gt = false;
+            ctx.cr[0].eq = true;
+            ctx.cr[0].so = (ctx.xer >> 31) & 1;
+            ctx.inst_count += 7ull + 4ull * size;
+            ctx.pc = ctx.lr;
+            process_pending_callbacks(ctx);
+            return;
+        }
+    }
+a14140 1
+
+a20532 1
+
+a20544 1
+
+a20556 1
+
+a20568 1
+
+a21100 1
+
+a21572 1
+
+a24227 1
+
+a24239 1
+
+a24251 1
+
+a24263 1
+
+a24275 1
+
+a39321 1
+
+a39333 1
+
+a39345 1
+
+a39357 1
+
+a41288 1
+
+a41300 1
+
+a41312 1
+
+a41324 1
+
+a43317 1
+
+a43329 1
+
+a43341 1
+
+a43353 1
+
+a48096 1
+
+a48108 1
+
+a49825 1
+
+a70877 1
+
+a70889 1
+
+a70901 1
+
+a84346 1
+
+a84358 1
+
+a84370 1
+
+a84382 1
+
+a84394 1
+
+a84406 1
+
+a86979 1
+
+a86991 1
+
+a87003 1
+
+a87015 1
+
+a87027 1
+
+a87039 1
+
+a87051 1
+
+a87063 1
+
+a87075 1
+
+a87087 1
+
+a89315 1
+
+a89327 1
+
+a89339 1
+
+a89351 1
+
+a89363 1
+
+a97900 1
+
+a97912 1
+
+a97924 1
+
+a97936 1
+
+a97948 1
+
+a97960 1
+
+a97972 1
+
+a99644 1
+
+a99656 1
+
+a99668 1
+
+a102772 1
+
+a102784 1
+
+a102796 1
+
+a102808 1
+
+a102820 1
+
+a102832 1
+
+a102844 1
+
+a105598 1
+
+a105610 1
+
+a105622 1
+
+a105634 1
+
+a105646 1
+
+a105658 1
+
+a105670 1
+
+a105682 1
+
+a105694 1
+
+a106297 1
+
+a106309 1
+
+a106321 1
+
+a109099 1
+

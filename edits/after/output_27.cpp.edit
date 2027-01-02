@@ -1,0 +1,8 @@
+a1 1
+#include "runtime/native_math.h"
+d87745 1
+a87745 1
+    if (ctx.ctr) { if (!nwii::runtime::call_through_ctr(ctx, 0x801A8670)) return; } else nwii::runtime::note_null_call(0x801A866C, ctx.lr);
+d87814 1
+a87814 1
+    if (ctx.ctr) { if (!nwii::runtime::call_through_ctr(ctx, 0x801A86B4)) return; } else nwii::runtime::note_null_call(0x801A86B0, ctx.lr);

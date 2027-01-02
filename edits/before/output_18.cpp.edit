@@ -1,0 +1,8 @@
+a23003 1
+    if (std::getenv("NWII_BTE_DEBUG")) { std::cout << "[BTE probe] receive header=0x" << std::hex << ctx.gpr[4] << std::dec << "\n"; }
+a25687 1
+    if (std::getenv("NWII_BTE_DEBUG")) { std::cout << "[BTE probe] pool=0x" << std::hex << ctx.gpr[3] << " header=0x" << ctx.gpr[29] << " offset=" << ctx.mmu.read16(ctx.gpr[29]+4) << " bytes=" << ctx.mmu.read32(ctx.gpr[29]+24) << std::dec << "\n"; }
+a25759 1
+    if (std::getenv("NWII_BTE_DEBUG")) { std::cout << "[BTE probe] copy dst=0x" << std::hex << ctx.gpr[3] << " src=0x" << ctx.gpr[4] << " length=0x" << ctx.gpr[5] << " bytes=" << ctx.mmu.read32(ctx.gpr[4]+24) << std::dec << "\n"; }
+a25964 1
+    if (std::getenv("NWII_BTE_DEBUG")) { std::cout << "[BTE probe] fiber returned\n"; }

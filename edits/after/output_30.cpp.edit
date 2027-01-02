@@ -1,0 +1,4 @@
+a14 1
+#include "runtime/control_text.h"
+a77875 1
+    nwii::runtime::control_text::on_fetch(ctx);

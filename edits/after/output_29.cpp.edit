@@ -1,0 +1,6 @@
+a0 1
+#include "runtime/motion_actions.h"
+a61132 1
+    if (ctx.pc == 0x801C7138) nwii::runtime::bull_plate(ctx);
+a79088 1
+    if (ctx.pc == 0x801CA6EC) nwii::runtime::flute_flash(ctx);

@@ -1,0 +1,14 @@
+a1 1
+#include "runtime/lockstep.h"
+a15 1
+#include "runtime/movie_probe.h"
+a1428 1
+    nwii::runtime::movie_probe(ctx, 0);
+a4358 1
+    nwii::runtime::movie_probe(ctx, 5);
+a5543 1
+    if (ctx.pc == 0x8012C17C && nwii::runtime::lockstep::on()) nwii::runtime::lockstep::skip_ahead(ctx); // BinkWait: is the next picture due?
+a5975 1
+    nwii::runtime::movie_probe(ctx, 1);
+a6022 1
+    nwii::runtime::movie_probe(ctx, 4);

@@ -1,0 +1,99 @@
+a2 1
+#include "runtime/intro_skip.h"
+a95 1
+    nwii::runtime::intro_trace(ctx, 51, "close timing wait entered");
+a378 1
+    nwii::runtime::scene_transition_trace(ctx, 14, "Bink wait returning");
+a2027 2
+    nwii::runtime::scene_transition_trace(ctx, 12, "Bink frame entered");
+    nwii::runtime::intro_trace(ctx, 16, "Bink frame entered");
+a3670 1
+    nwii::runtime::intro_trace(ctx, 51, "close timing wait entered");
+a4112 1
+    nwii::runtime::intro_trace(ctx, 50, "close timing cleanup entered");
+a4268 1
+    nwii::runtime::scene_transition_trace(ctx, 13, "Bink wait entered");
+a6162 1
+    nwii::runtime::intro_trace(ctx, 15, "Bink close entered");
+a6214 1
+    nwii::runtime::intro_trace(ctx, 17, "close pause completed");
+a6262 1
+    nwii::runtime::intro_trace(ctx, 18, "close file list returned");
+a6322 1
+    nwii::runtime::intro_trace(ctx, 19, "close track started");
+a6338 1
+    nwii::runtime::intro_trace(ctx, 20, "close track callback");
+a6343 1
+    nwii::runtime::intro_trace(ctx, 21, "close track callback returned");
+a6361 1
+    nwii::runtime::intro_trace(ctx, 22, "close track allocation released");
+a6389 1
+    nwii::runtime::intro_trace(ctx, 23, "close track finished");
+a6415 1
+    nwii::runtime::intro_trace(ctx, 24, "close tracks finished");
+a6454 1
+    nwii::runtime::intro_trace(ctx, 25, "close stream callback");
+a6471 1
+    nwii::runtime::intro_trace(ctx, 26, "close stream callback returned");
+a6481 1
+    nwii::runtime::intro_trace(ctx, 27, "close stream released");
+a6501 1
+    nwii::runtime::intro_trace(ctx, 28, "close final allocation");
+a6519 1
+    nwii::runtime::intro_trace(ctx, 29, "close allocation cleared");
+a6529 1
+    nwii::runtime::intro_trace(ctx, 30, "close returning");
+a7326 1
+    nwii::runtime::intro_trace(ctx, 31, "close pause entered");
+a7388 1
+    nwii::runtime::intro_trace(ctx, 32, "close pause clock returned");
+a7406 1
+    nwii::runtime::intro_trace(ctx, 33, "close pause timing returned");
+a7420 1
+    nwii::runtime::intro_trace(ctx, 34, "close pause position returned");
+a7442 1
+    nwii::runtime::intro_trace(ctx, 35, "close pause lock returned");
+a7474 1
+    nwii::runtime::intro_trace(ctx, 36, "close pause track callback");
+a7479 1
+    nwii::runtime::intro_trace(ctx, 37, "close pause track callback returned");
+a7505 1
+    nwii::runtime::intro_trace(ctx, 38, "close pause tracks finished");
+a7587 1
+    nwii::runtime::intro_trace(ctx, 39, "close pause unlocking");
+a7601 1
+    nwii::runtime::intro_trace(ctx, 40, "close pause unlocked");
+a7639 1
+    nwii::runtime::intro_trace(ctx, 41, "close pause sound finished");
+a7661 1
+    nwii::runtime::intro_trace(ctx, 42, "close pause returning");
+a7824 1
+    nwii::runtime::intro_trace(ctx, 10, "Bink pause entered");
+a7946 1
+    nwii::runtime::intro_trace(ctx, 11, "Bink pause track locked");
+a8198 1
+    nwii::runtime::intro_trace(ctx, 12, "Bink pause finishing");
+a25380 1
+
+a26157 1
+
+a28688 1
+    nwii::runtime::intro_trace(ctx, 52, "file list search");
+a29954 1
+    nwii::runtime::intro_trace(ctx, 45, "file list removal started");
+a30068 1
+    nwii::runtime::intro_trace(ctx, 46, "file list lookup returned");
+a30078 1
+    nwii::runtime::intro_trace(ctx, 47, "file list item removed");
+a30115 1
+    nwii::runtime::intro_trace(ctx, 48, "file list cleanup called");
+a30129 1
+    nwii::runtime::intro_trace(ctx, 49, "file list cleanup returned");
+a30206 1
+    nwii::runtime::intro_trace(ctx, 43, "file list removal entered");
+a30322 1
+    nwii::runtime::intro_trace(ctx, 44, "file list removal returning");
+a31112 1
+    nwii::runtime::intro_trace(ctx, 13, "Bink audio lock entered");
+a31229 1
+    nwii::runtime::intro_trace(ctx, 14, "Bink audio lock returned");

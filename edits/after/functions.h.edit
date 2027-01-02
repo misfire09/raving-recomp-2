@@ -1,0 +1,6 @@
+d2 1
+a2 3
+#include "runtime/cpu_context.h" 
+#include <cstdint>
+inline std::uint32_t rabbids_bswap32(std::uint32_t x) { return (x >> 24) | ((x >> 8) & 0x0000ff00u) | ((x << 8) & 0x00ff0000u) | (x << 24); }
+d89 4

@@ -1,0 +1,209 @@
+a2 1
+#include "runtime/intro_skip.h"
+a18431 1
+
+a18443 1
+
+a18754 1
+
+a19050 1
+
+a39961 1
+
+a52538 1
+
+a59579 1
+
+a62315 1
+    nwii::runtime::scene_transition_trace(ctx, 6, "scene display setup returned");
+a62321 20
+    nwii::runtime::scene_transition_trace(ctx, 7, "scene update entered");
+    {
+        // Sample the scene manager after presentation without logging every frame.
+        static const bool enabled = std::getenv("NWII_SCENE_PROGRESS") != nullptr;
+        static unsigned calls = 0;
+        if (enabled) {
+            unsigned n = ++calls;
+            uint32_t p = ctx.gpr[31];
+            if ((n <= 4 || (n % 120 == 0 && n <= 3600)) && ctx.mmu.get_ptr(p + 0x460)) {
+                std::cout << "[Scene progress] frame=" << std::dec << n
+                          << " manager=0x" << std::hex << p
+                          << " flags=0x" << ctx.mmu.read32(p + 0x438)
+                          << " current=0x" << ctx.mmu.read32(p + 0x440)
+                          << " callbacks=0x" << ctx.mmu.read32(p + 0x14)
+                          << ",0x" << ctx.mmu.read32(p + 0x20)
+                          << " updates=0x" << ctx.mmu.read32(p + 0x45c)
+                          << std::dec << std::endl;
+            }
+        }
+    }
+a62462 1
+    nwii::runtime::scene_transition_trace(ctx, 8, "scene render setup entered");
+a62525 1
+    nwii::runtime::scene_transition_trace(ctx, 9, "scene render setup returned");
+a70184 1
+
+a70196 1
+
+a70208 1
+
+a70220 1
+
+a83719 1
+
+a83731 1
+
+a83743 1
+
+a83755 1
+
+a83767 1
+
+a83779 1
+
+a83791 1
+
+a83803 1
+
+a83815 1
+
+a98081 1
+
+a98093 1
+
+a98105 1
+
+a98117 1
+
+a98129 1
+
+a98141 1
+
+a98153 1
+
+a98165 1
+
+a98177 1
+
+a98189 1
+
+a98201 1
+
+a98213 1
+
+a98225 1
+
+a98237 1
+
+a101764 1
+
+a101776 1
+
+a101788 1
+
+a101800 1
+
+a101812 1
+
+a101824 1
+
+a101836 1
+
+a101848 1
+
+a101860 1
+
+a101872 1
+
+a101884 1
+
+a101896 1
+
+a101908 1
+
+a101920 1
+
+a105447 1
+
+a105459 1
+
+a105471 1
+
+a105483 1
+
+a105495 1
+
+a105507 1
+
+a105519 1
+
+a105531 1
+
+a105543 1
+
+a105555 1
+
+a105567 1
+
+a105579 1
+
+a105591 1
+
+a105603 1
+
+a109130 1
+
+a109142 1
+
+a109154 1
+
+a109166 1
+
+a109178 1
+
+a109190 1
+
+a109202 1
+
+a109214 1
+
+a109226 1
+
+a109238 1
+
+a109250 1
+
+a109262 1
+
+a109274 1
+
+a109286 1
+
+a113240 1
+
+a113252 1
+
+a113264 1
+
+a113276 1
+
+a113288 1
+
+a113300 1
+
+a113312 1
+
+a113324 1
+
+a113336 1
+
+a113348 1
+
+a113360 1
+
+a113372 1
+
+a113384 1
+
+a113396 1
+

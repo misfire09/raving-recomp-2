@@ -1,0 +1,33 @@
+a13 1
+extern "C" void CacheRange(CPUContext&);
+d67231 1
+a67231 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[4] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d67258 1
+a67258 1
+    { const uint32_t a = ctx.gpr[6]; ctx.gpr[6] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d67576 1
+a67576 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[4] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d68039 1
+a68039 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[4] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d68061 1
+a68061 1
+    { const uint32_t a = ctx.gpr[6]; ctx.gpr[6] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d68348 1
+a68348 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[4] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d68494 1
+a68494 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[4] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d68765 1
+a68765 1
+    { const uint32_t a = ctx.gpr[4]; ctx.gpr[4] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+a74668 1
+namespace nwii::runtime { void GX_ResetGatherPipe(); }
+d74681 1
+a74681 3
+    // mtspr WPAR discards any partial write-gather burst. The SDK relies on
+    // this when it redirects the pipe into RAM to build vertex arrays.
+    nwii::runtime::GX_ResetGatherPipe();

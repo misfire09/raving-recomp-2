@@ -1,0 +1,4 @@
+a1 1
+#include "runtime/native_math.h"
+a7598 1
+    if (nwii::runtime::native_copy_colors(ctx, g_27, g_28, g_29, g_30, g_31, g_26)) goto loc_8024451C;

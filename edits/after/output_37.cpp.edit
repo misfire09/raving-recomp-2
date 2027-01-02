@@ -1,0 +1,15 @@
+a0 2
+#include "runtime/motion_actions.h"
+#include "runtime/lockstep.h"
+a1 1
+#include "runtime/native_math.h"
+a9174 1
+    if (ctx.pc == 0x80236A3C && nwii::runtime::hide_model(ctx)) return;
+a18351 1
+    if (ctx.pc == 0x80238B80 && nwii::runtime::native_plain_vertex_colors(ctx)) return;
+d30989 2
+a30990 4
+    if (!ctx.cr[0].eq && (ctx.msr & 0x8000) && !ctx.in_callback) {
+        if (nwii::runtime::lockstep::on()) nwii::runtime::lockstep::skip_ahead(ctx);
+        else std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }

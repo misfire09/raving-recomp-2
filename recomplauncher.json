@@ -1,0 +1,322 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Raving Recomp",
+  "repo": "misfire09/raving-recomp-2",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your extracted copy of Rayman Raving Rabbids 2 for Wii, North American version (RY2E41)",
+      "help": "The folder with \"sys\" and \"files\" in it. In Dolphin: right-click the game, Properties, Filesystem, right-click the disc, Extract Entire Disc.",
+      "role": "game",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "sys/main.dol"
+      }
+    }
+  ],
+  "prepare": {
+    "program": [
+      "RavingRecomp.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}",
+      "--data",
+      "{data}"
+    ],
+    "label": "The game, recompiled from your copy",
+    "done": [
+      "{data}/built.txt",
+      "{data}/game.exe"
+    ],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": [
+      "RavingRecomp.exe"
+    ],
+    "args": [
+      "--play",
+      "--data",
+      "{data}"
+    ],
+    "opens": "game"
+  },
+  "saves": [
+    "{data}/save-data",
+    "{data}/settings.ini"
+  ],
+  "config": [
+    {
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/settings.ini"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Display",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Window",
+          "set": {
+            "fullscreen": "0"
+          }
+        },
+        {
+          "label": "Full screen",
+          "set": {
+            "fullscreen": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "0"
+      }
+    },
+    {
+      "id": "shape",
+      "label": "Picture shape",
+      "group": "Graphics",
+      "help": "Widescreen shows more of the scene at the sides.",
+      "choices": [
+        {
+          "label": "4:3 (original)",
+          "set": {
+            "widescreen": "0",
+            "original_shape": "1"
+          }
+        },
+        {
+          "label": "Widescreen 16:9",
+          "set": {
+            "widescreen": "1"
+          }
+        },
+        {
+          "label": "Stretch to fill",
+          "set": {
+            "widescreen": "0",
+            "original_shape": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "widescreen": "0",
+        "original_shape": "1"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Picture detail",
+      "group": "Graphics",
+      "help": "Multiples of the Wii's own picture size.",
+      "choices": [
+        {
+          "label": "1x (Wii)",
+          "set": {
+            "detail": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "detail": "2"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "detail": "3"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "detail": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "detail": "2"
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "Vsync",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "vsync": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "vsync": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "vsync": "1"
+      }
+    },
+    {
+      "id": "fps",
+      "label": "Show pictures per second",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "show_fps": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "show_fps": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "show_fps": "0"
+      }
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "group": "Sound",
+      "slider": {
+        "key": "volume",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "format": "%.2f"
+      },
+      "defaults": {
+        "volume": "1.00"
+      }
+    },
+    {
+      "id": "song_timing",
+      "label": "Song timing",
+      "group": "Sound",
+      "help": "In milliseconds, for the rhythm games. Below 0 suits you if you press early.",
+      "slider": {
+        "key": "song_timing",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "song_timing": "0"
+      }
+    },
+    {
+      "id": "pointer",
+      "label": "Pointer speed",
+      "group": "Controls",
+      "help": "For the right stick.",
+      "slider": {
+        "key": "pointer_speed",
+        "min": 0.25,
+        "max": 3,
+        "step": 0.05,
+        "format": "%.2f"
+      },
+      "defaults": {
+        "pointer_speed": "1.00"
+      }
+    },
+    {
+      "id": "gyro",
+      "label": "Motion pointing",
+      "group": "Controls",
+      "help": "For controllers with a motion sensor.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "gyro": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "gyro": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "gyro": "1"
+      }
+    },
+    {
+      "id": "gyro_speed",
+      "label": "Motion pointing speed",
+      "group": "Controls",
+      "slider": {
+        "key": "gyro_speed",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.05,
+        "format": "%.2f"
+      },
+      "defaults": {
+        "gyro_speed": "1.00"
+      }
+    },
+    {
+      "id": "discord",
+      "label": "Discord status",
+      "group": "Other",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "discord": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "discord": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "discord": "1"
+      }
+    }
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/DATA"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ]
+  },
+  "exit_codes": {
+    "20": "The game is not built yet. Set it up again on its page."
+  },
+  "handles_discord_presence": true
+}

@@ -1,0 +1,4 @@
+a0 1
+#include "runtime/widescreen.h"
+a31425 1
+    if (ctx.pc == 0x800C9628 && nwii::runtime::widescreen::on_projection(ctx, GXSetProjection_800C9628)) return;

@@ -1,0 +1,532 @@
+a2 1
+#include "runtime/intro_skip.h"
+a5995 1
+
+a6007 1
+
+a6019 1
+
+a6031 1
+
+a6043 1
+
+a6055 1
+
+a6067 1
+
+a6079 1
+
+a6091 1
+
+a6103 1
+
+a6115 1
+
+a8594 1
+
+a8606 1
+
+a8618 1
+
+a8630 1
+
+a13987 1
+
+a13999 1
+
+a17732 1
+
+a17744 1
+
+a17756 1
+
+a17768 1
+
+a18292 1
+
+a18304 1
+
+a18316 1
+
+a18328 1
+
+a18892 1
+
+a18904 1
+
+a18916 1
+
+a18928 1
+
+a19412 1
+
+a19424 1
+
+a19436 1
+
+a19448 1
+
+a21261 1
+
+a21273 1
+
+a21285 1
+
+a21297 1
+
+a21309 1
+
+a21321 1
+
+a21333 1
+
+a21345 1
+
+a21357 1
+
+a22735 1
+
+a22747 1
+
+a22759 1
+
+a22771 1
+
+a22783 1
+
+a22795 1
+
+a22807 1
+
+a22819 1
+
+a22831 1
+
+a22843 1
+
+a22855 1
+
+a22867 1
+
+a22879 1
+
+a22891 1
+
+a22903 1
+
+a22915 1
+
+a24547 1
+
+a24559 1
+
+a24571 1
+
+a24583 1
+
+a24595 1
+
+a24607 1
+
+a24619 1
+
+a24631 1
+
+a24643 1
+
+a24655 1
+
+a24667 1
+
+a24679 1
+
+a24691 1
+
+a24703 1
+
+a24715 1
+
+a24727 1
+
+a26384 1
+
+a26396 1
+
+a26408 1
+
+a26420 1
+
+a26432 1
+
+a26444 1
+
+a26456 1
+
+a26468 1
+
+a26480 1
+
+a26492 1
+
+a26504 1
+
+a26516 1
+
+a26528 1
+
+a26540 1
+
+a26552 1
+
+a26564 1
+
+a28076 1
+
+a28088 1
+
+a28100 1
+
+a28112 1
+
+a28124 1
+
+a28136 1
+
+a28148 1
+
+a28160 1
+
+a28172 1
+
+a28184 1
+
+a28196 1
+
+a28208 1
+
+a28220 1
+
+a28232 1
+
+a28244 1
+
+a28256 1
+
+a29333 1
+
+a29345 1
+
+a29357 1
+
+a29369 1
+
+a30336 1
+
+a30348 1
+
+a30360 1
+
+a30372 1
+
+a31529 1
+
+a31541 1
+
+a31553 1
+
+a31565 1
+
+a32612 1
+
+a32624 1
+
+a32636 1
+
+a32648 1
+
+a35145 1
+
+a35157 1
+
+a35169 1
+
+a35181 1
+
+a35193 1
+
+a35205 1
+
+a35217 1
+
+a35229 1
+
+a35241 1
+
+a35253 1
+
+a35265 1
+
+a35277 1
+
+a35289 1
+
+a35301 1
+
+a35313 1
+
+a35325 1
+
+a35337 1
+
+a35349 1
+
+a37756 1
+
+a37768 1
+
+a37780 1
+
+a37792 1
+
+a37804 1
+
+a37816 1
+
+a37828 1
+
+a37840 1
+
+a37852 1
+
+a37864 1
+
+a37876 1
+
+a37888 1
+
+a37900 1
+
+a37912 1
+
+a37924 1
+
+a37936 1
+
+a37948 1
+
+a37960 1
+
+a40532 1
+
+a40544 1
+
+a40556 1
+
+a40568 1
+
+a40580 1
+
+a40592 1
+
+a40604 1
+
+a40616 1
+
+a40628 1
+
+a40640 1
+
+a40652 1
+
+a40664 1
+
+a40676 1
+
+a40688 1
+
+a40700 1
+
+a40712 1
+
+a40724 1
+
+a40736 1
+
+a43253 1
+
+a43265 1
+
+a43277 1
+
+a43289 1
+
+a43301 1
+
+a43313 1
+
+a43325 1
+
+a43337 1
+
+a43349 1
+
+a43361 1
+
+a43373 1
+
+a43385 1
+
+a43397 1
+
+a43409 1
+
+a43421 1
+
+a43433 1
+
+a43445 1
+
+a43457 1
+
+a49141 1
+
+a49153 1
+
+a49165 1
+
+a51289 2
+    // Use the game's existing pause/fade/close path for an intro A press.
+    if (nwii::runtime::intro_skip_requested(ctx)) goto loc_8025CA20;
+a53462 1
+    nwii::runtime::intro_trace(ctx, 0, "pause returned");
+a53472 1
+    nwii::runtime::intro_trace(ctx, 1, "volume returned");
+a53528 1
+    nwii::runtime::intro_trace(ctx, 2, "movie update returning");
+a53748 1
+    nwii::runtime::intro_trace(ctx, 3, "fade update received result");
+a57332 1
+
+a57461 1
+    nwii::runtime::intro_trace(ctx, 76, "scene-state restore entered");
+a57945 1
+    nwii::runtime::intro_trace(ctx, 7, "movie cleanup entered");
+a57985 1
+    nwii::runtime::intro_trace(ctx, 62, "BinkClose returned to game cleanup");
+a57993 1
+    nwii::runtime::intro_trace(ctx, 63, "movie pointer cleared");
+a58017 1
+    nwii::runtime::intro_trace(ctx, 64, "movie file released");
+a58025 1
+    nwii::runtime::intro_trace(ctx, 65, "Bink cleanup complete, restoring scene");
+a58031 1
+    nwii::runtime::intro_trace(ctx, 66, "scene audio reset entered");
+a58273 1
+    nwii::runtime::intro_trace(ctx, 67, "title scene handoff cleanup entered");
+a58287 1
+    nwii::runtime::intro_trace(ctx, 68, "title scene handoff cleanup returned");
+a58293 1
+    frame_sync_trace(ctx, 7, "scene sync returned");
+a58301 1
+    nwii::runtime::intro_trace(ctx, 69, "movie cleanup epilogue entered");
+a58317 1
+    nwii::runtime::intro_trace(ctx, 84, "movie cleanup returning");
+a58658 1
+    nwii::runtime::intro_trace(ctx, 4, "startup update received result");
+a59040 1
+    nwii::runtime::intro_trace(ctx, 5, "startup cleanup entered");
+a59242 1
+    nwii::runtime::intro_trace(ctx, 6, "fade loop received result");
+a59261 1
+    nwii::runtime::intro_trace(ctx, 70, "startup movie caller resumed");
+a60269 1
+    nwii::runtime::intro_trace(ctx, 83, "next game scene loader entered");
+a60987 1
+    nwii::runtime::intro_trace(ctx, 8, "startup movie returned");
+a60991 1
+    nwii::runtime::intro_trace(ctx, 71, "startup movie list advanced");
+a60999 1
+    nwii::runtime::intro_trace(ctx, 72, "startup movie count advanced");
+a61003 1
+    nwii::runtime::intro_trace(ctx, 73, "startup movie list loop checked");
+a61016 3
+    nwii::runtime::intro_trace(ctx, 74, "startup movie list finished");
+    nwii::runtime::intro_trace(ctx, 9, "startup sequence finished");
+    std::cout << "[Scene] Startup movie sequence finished" << std::endl;
+a61024 1
+    nwii::runtime::intro_trace(ctx, 75, "post-movie transition entered");
+a61030 1
+    nwii::runtime::intro_trace(ctx, 78, "post-movie transition returned");
+a61034 1
+    nwii::runtime::intro_trace(ctx, 79, "post-movie state checked");
+a61236 1
+    nwii::runtime::scene_transition_trace(ctx, 10, "startup display setup returned");
+a61246 1
+    nwii::runtime::intro_trace(ctx, 80, "post-movie alternate transition entered");
+a61260 2
+    nwii::runtime::scene_transition_trace(ctx, 11, "startup epilogue reached");
+    nwii::runtime::intro_trace(ctx, 81, "startup sequence epilogue entered");
+a61282 1
+    nwii::runtime::intro_trace(ctx, 82, "startup sequence returning");
+a62094 1
+    nwii::runtime::intro_trace(ctx, 4, "startup update received result");
+a62476 1
+    nwii::runtime::intro_trace(ctx, 5, "startup cleanup entered");
+a62678 1
+    nwii::runtime::intro_trace(ctx, 6, "fade loop received result");
+a62697 1
+    nwii::runtime::intro_trace(ctx, 70, "startup movie caller resumed");
+a63056 1
+    nwii::runtime::intro_trace(ctx, 77, "scene handoff routine entered");
+a68919 1
+
+a68931 1
+
+a68943 1
+
+a68955 1
+
+a72900 1
+
+a72912 1
+
+a72924 1
+
+a72936 1
+
+a72948 1
+
+a72960 1
+
+a72972 1
+
+a76538 1
+
+a76550 1
+
+a76562 1
+
+a76574 1
+
+a78943 1
+
+a96191 1
+
+a96203 1
+
+a99161 1
+
+a99173 1
+
+a99185 1
+
+a99197 1
+
+a100450 1
+
+a100462 1
+
+a100474 1
+
+a100486 1
+

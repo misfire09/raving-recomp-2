@@ -1,0 +1,102 @@
+d26955 1
+a26955 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d27337 1
+a27337 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d31259 1
+a31259 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d31649 1
+a31649 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d35571 1
+a35571 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d35961 1
+a35961 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d39883 1
+a39883 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d40273 1
+a40273 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d44195 1
+a44195 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d44585 1
+a44585 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d48510 1
+a48510 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d48912 1
+a48912 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d52834 1
+a52834 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d53224 1
+a53224 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d57146 1
+a57146 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d57536 1
+a57536 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d61460 1
+a61460 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d61858 1
+a61858 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d65780 1
+a65780 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d66162 1
+a66162 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d70092 1
+a70092 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d70474 1
+a70474 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d74404 1
+a74404 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d74786 1
+a74786 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d78716 1
+a78716 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d79098 1
+a79098 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d83031 1
+a83031 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d83413 1
+a83413 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d87355 1
+a87355 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d87737 1
+a87737 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d91667 1
+a91667 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d92049 1
+a92049 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d95981 1
+a95981 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set
+d96363 1
+a96363 1
+    { const uint32_t a = ctx.gpr[0]; ctx.gpr[0] = 0u - a; ctx.xer = (ctx.xer & ~(1u << 29)) | (a == 0 ? 1u << 29 : 0u); } // subfic, carry set

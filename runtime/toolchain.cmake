@@ -1,0 +1,8 @@
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR AMD64)
+set(CMAKE_C_COMPILER "${TC}/bin/x86_64-w64-mingw32-clang.exe")
+set(CMAKE_CXX_COMPILER "${TC}/bin/x86_64-w64-mingw32-clang++.exe")
+set(CMAKE_RC_COMPILER "${TC}/bin/x86_64-w64-mingw32-windres.exe")
+set(CMAKE_AR "${TC}/bin/llvm-ar.exe" CACHE FILEPATH "")
+set(CMAKE_RANLIB "${TC}/bin/llvm-ranlib.exe" CACHE FILEPATH "")
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES TC)
