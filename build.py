@@ -53,7 +53,8 @@ def runtime():
         "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_C_FLAGS={RULES}", f"-DCMAKE_CXX_FLAGS={RULES}",
         "-DCMAKE_C_FLAGS_RELEASE=-O2 -DNDEBUG", "-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG",
         *[f"-DFETCHCONTENT_SOURCE_DIR_{n.upper()}={p(DEPS / (n + '-src'))}" for n in ("sdl2", "glad", "tomlplusplus")],
-        f"-DPython_EXECUTABLE={p(sys.executable)}")
+        # SDL would ask git, whose answer depends on how SDL was downloaded, and then the finished programs differ.
+        "-DSDL_SOURCE_VERSION=release-2.28.5-0-g15ead9a40", f"-DPython_EXECUTABLE={p(sys.executable)}")
     run(args.ninja, "-C", OBJ, "-j", args.jobs, "nwiiruntime", "ravingmain")
 
 
