@@ -11,6 +11,9 @@ THIS IS A VERY EARLY ACCESS RELEASE SO THE GAME MAY NOT RUN PERFECTLY YET.
 
 No game files are in this repository or in the releases. This is a free fan project, not made or approved by Ubisoft or Nintendo. It is based on [NWiiRecomp](https://github.com/BlackLineInteractive/NWiiRecomp) by Volodymyr Vovchok (BlackLine Interactive) and is for non-commercial use only.
 
+<img width="1918" height="1080" alt="image" src="https://github.com/user-attachments/assets/2b68c791-5e93-4b39-a8bd-10c03cba8b4e" />
+
+
 ## How to install
 
 You need 64-bit Windows, about 2.5 GB of free space while the game is built, and your own copy of the Wii game, North American version (RY2E41), as a folder with `sys` and `files` in it. To get that folder from a disc image, right-click the game in Dolphin and choose Properties, Filesystem, then right-click the disc and choose Extract Entire Disc.
